@@ -12,6 +12,7 @@ export default function Login() {
 
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState(''); // 'success' or 'error'
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -22,6 +23,9 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
     try {
       const res = await axios.post('auth/login', formData, {
         withCredentials: true,
@@ -43,11 +47,19 @@ export default function Login() {
       console.error('Login error:', err);
       setMessage('Something went wrong. Please try again.');
       setMessageType('error');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <div className="login-container">
+      {isSubmitting && (
+        <div className="auth-loading-overlay" role="status" aria-live="polite">
+          <div className="auth-loading-spinner" aria-hidden="true"></div>
+          <p>Signing you in...</p>
+        </div>
+      )}
       <div className="login-card">
         <div className="login-header">
           <h2>Welcome Back</h2>
@@ -88,8 +100,8 @@ export default function Login() {
             
           </div>
 
-          <button type="submit" className="login-submit-btn">
-            Log In
+          <button type="submit" className="login-submit-btn" disabled={isSubmitting}>
+            {isSubmitting ? 'Signing in...' : 'Log In'}
           </button>
         </form>
 
