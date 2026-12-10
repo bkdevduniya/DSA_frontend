@@ -3,9 +3,43 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    max-height: 100vh;
+    min-height: 100vh;
+    box-sizing: border-box;
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
     padding: 20px;
+  }
+
+  .auth-loading-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background: rgba(245, 247, 250, 0.88);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+  }
+
+  .auth-loading-overlay p {
+    margin: 0;
+    color: #2d3748;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .auth-loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(102, 126, 234, 0.2);
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: auth-loading-spin 0.8s linear infinite;
+  }
+
+  @keyframes auth-loading-spin {
+    to { transform: rotate(360deg); }
   }
   
   .signup-card {
@@ -108,6 +142,11 @@
   
   .signup-submit-btn:active {
     transform: translateY(0);
+  }
+
+  .signup-submit-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
   }
   
   .signup-footer {
