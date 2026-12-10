@@ -13,6 +13,7 @@ export default function Signup() {
 
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState(''); // 'success' or 'error'
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -23,6 +24,9 @@ export default function Signup() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
     try {
       const res = await axios.post('auth/signup', formData, {
         withCredentials: true,
@@ -44,11 +48,19 @@ export default function Signup() {
       console.error('Signup error:', err);
       setMessage('Something went wrong. Please try again.');
       setMessageType('error');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <div className="signup-container">
+      {isSubmitting && (
+        <div className="auth-loading-overlay" role="status" aria-live="polite">
+          <div className="auth-loading-spinner" aria-hidden="true"></div>
+          <p>Creating your account...</p>
+        </div>
+      )}
       <div className="signup-card">
         <div className="signup-header">
           <h2>Create Your Account</h2>
@@ -100,8 +112,8 @@ export default function Signup() {
             />
           </div>
 
-          <button type="submit" className="signup-submit-btn">
-            Sign Up
+          <button type="submit" className="signup-submit-btn" disabled={isSubmitting}>
+            {isSubmitting ? 'Creating account...' : 'Sign Up'}
           </button>
         </form>
 
