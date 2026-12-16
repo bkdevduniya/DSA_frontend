@@ -24,9 +24,9 @@ const router = createBrowserRouter(
     <>
       <Route path="/" element={<App />}>
         <Route index lazy={lazyRoute(() => import("./src/home.jsx"))} />
-        <Route path="problemset/*" lazy={lazyRoute(() => import("./src/problemset.jsx"))} />
-        <Route path="profile" lazy={lazyRoute(() => import("./src/profile.jsx"))} />
-        <Route path='recommended' lazy={lazyRoute(() => import("./src/recommendation.jsx"))} />
+        <Route path="/problemset/*" lazy={lazyRoute(() => import("./src/problemset.jsx"))} />
+        <Route path="/profile" lazy={lazyRoute(() => import("./src/profile.jsx"))} />
+        <Route path='/recommended' lazy={lazyRoute(() => import("./src/recommendation.jsx"))} />
         <Route path="sheets/*" lazy={lazyRoute(() => import("./src/sheets.jsx"))}>
           {/* <Route path="questions/*" element={<SheetQuestions />} /> */}
         </Route>
