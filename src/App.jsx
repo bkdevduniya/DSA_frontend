@@ -6,10 +6,12 @@ import "./App.css";
 
 
 const App = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const [userData, setUserData] = useState();
 
   useEffect(() => {
+    let isMounted = true;
+
     async function getUser() {
       try {
         const response = await axios.get("/app",{
@@ -17,35 +19,26 @@ const App = () => {
             'Content-Type': 'application/json'
           }
         });
-        console.log(response);
-        if (response) {
-          console.log(response.data);
-          setUserData(response.data);
-          setIsLoaded(true);
-        }
+        if (isMounted) setUserData(response.data);
       } catch (error) {
         console.error("Error fetching user data:", error);
-        setIsLoaded(true);
+        if (isMounted) setUserData(null);
+      } finally {
+        if (isMounted) setAuthChecked(true);
       }
     }
     getUser();
-    
-  }, []);
 
-  if (!isLoaded) {
-    return (
-      <div className="loading-overlay">
-        <div className="loading-spinner"></div>
-        <p>Loading your content...</p>
-      </div>
-    );
-  }
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <div className="app-container">
     
     
-       <Nav userData={userData} />
+       <Nav userData={userData} authChecked={authChecked} />
       
       <main className="app-main">
         <div className="content-wrapper">
