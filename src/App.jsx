@@ -7,7 +7,7 @@ import "./App.css";
 
 const App = () => {
   const [authChecked, setAuthChecked] = useState(false);
-  const [userData, setUserData] = useState();
+  const [userData, setUserData] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
