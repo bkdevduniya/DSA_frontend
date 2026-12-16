@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import axios from "./api/axios.js";
+import UserAvatar from "./userAvatar.jsx";
 import "./nav.css";
 
 // SVG Icons
@@ -79,7 +80,13 @@ const Navbar = ({userData, authChecked}) => {
                                 className="nav-trigger" 
                                 onClick={() => setDropdownOpen(!dropdownOpen)}
                             >
-                                <img src={userData.profilePic} alt="Profile" />
+                                <UserAvatar
+                                    name={userData.name}
+                                    src={userData.profilePic}
+                                    className="nav-avatar"
+                                    imageClassName="nav-avatar-image"
+                                    fallbackClassName="nav-avatar-initial"
+                                />
                                 <span className="nav-name">{userData.name}</span>
                                 <svg className="nav-chevron" viewBox="0 0 24 24">
                                     <path d="M7 10l5 5 5-5z"/>

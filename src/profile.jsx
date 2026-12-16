@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './profile.css';
 import axios from './api/axios.js';
+import UserAvatar from './userAvatar.jsx';
 
 const Profile = () => {
   const [userData, setUserData] = useState();
@@ -174,10 +175,12 @@ const Profile = () => {
                   onMouseEnter={() => setIsHoveringAvatar(true)}
                   onMouseLeave={() => setIsHoveringAvatar(false)}
                 >
-                  <img 
-                    src={userData?.profilePic || '/default-avatar.png'} 
-                    alt="Profile" 
+                  <UserAvatar
+                    name={userData?.username}
+                    src={userData?.profilePic}
                     className="profile-user-avatar"
+                    imageClassName="profile-user-avatar-image"
+                    fallbackClassName="profile-user-avatar-initial"
                   />
                   
                 </div>

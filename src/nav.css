@@ -104,16 +104,31 @@
     background-color: rgba(255, 255, 255, 0.1);
   }
   
-  .nav-trigger img {
+  .nav-avatar {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    object-fit: cover;
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
     border: 2px solid #fc00ff;
     transition: transform 0.3s ease;
+    background: linear-gradient(135deg, #00dbde 0%, #8338ec 55%, #fc00ff 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 0 12px rgba(131, 56, 236, 0.45);
   }
   
-  .nav-trigger:hover img {
+  .nav-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nav-trigger:hover .nav-avatar {
     transform: scale(1.1);
   }
   
