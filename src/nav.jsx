@@ -31,7 +31,7 @@ const LogoutIcon = () => (
   </svg>
 );
 
-const Navbar = ({userData}) => {
+const Navbar = ({userData, authChecked}) => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
     
@@ -125,7 +125,7 @@ const Navbar = ({userData}) => {
                             )}
                         </div>
                     )}
-                    {!userData && (
+                    {authChecked && !userData && (
                         <div className="nav-auth-buttons">
                             <NavLink className="nav-login" to="/login">Login</NavLink>
                             <NavLink className="nav-signup" to="/signup">Signup</NavLink>
