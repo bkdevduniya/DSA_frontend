@@ -2,21 +2,11 @@ import React from "react";
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from "react-router-dom";
 import { createRoot } from "react-dom/client";
 
-// Main layout + pages
 import App from "./src/App.jsx";
-import Home from "./src/home.jsx";
-import Problemset from "./src/problemset.jsx";
-import Profile from "./src/profile.jsx";
-import Sheets from "./src/sheets.jsx";
-import Recommend from "./src/recommendation.jsx";
-import Credentials from "./src/credentials.jsx";
 
-// Standalone pages
-import Login from "./src/login.jsx";
-import Signup from "./src/signup.jsx";
-import Admin from "./src/admin.jsx";
-import ForgotPassword from "./src/forgotPassword.jsx";
-import ResetPassword from "./src/resetPassword.jsx";
+const lazyRoute = (loadPage) => async () => ({
+  Component: (await loadPage()).default
+});
 
 
 window.addEventListener("error", (event) => {
@@ -33,21 +23,21 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <>
       <Route path="/" element={<App />}>
-        <Route index element={<Home />} />
-        <Route path="problemset/*" element={<Problemset />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path='recommended' element={<Recommend />} />
-        <Route path="sheets/*" element={<Sheets />}>
+        <Route index lazy={lazyRoute(() => import("./src/home.jsx"))} />
+        <Route path="problemset/*" lazy={lazyRoute(() => import("./src/problemset.jsx"))} />
+        <Route path="profile" lazy={lazyRoute(() => import("./src/profile.jsx"))} />
+        <Route path='recommended' lazy={lazyRoute(() => import("./src/recommendation.jsx"))} />
+        <Route path="sheets/*" lazy={lazyRoute(() => import("./src/sheets.jsx"))}>
           {/* <Route path="questions/*" element={<SheetQuestions />} /> */}
         </Route>
-        <Route path="credentials" element={<Credentials />}></Route>
+        <Route path="credentials" lazy={lazyRoute(() => import("./src/credentials.jsx"))} />
         <Route path="*" element={<h1>Not Found</h1>} />
       </Route>
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/forgotpassword" element={<ForgotPassword />} />
-      <Route path="/resetpassword" element={<ResetPassword />} />
+      <Route path="/login" lazy={lazyRoute(() => import("./src/login.jsx"))} />
+      <Route path="/signup" lazy={lazyRoute(() => import("./src/signup.jsx"))} />
+      <Route path="/admin" lazy={lazyRoute(() => import("./src/admin.jsx"))} />
+      <Route path="/forgotpassword" lazy={lazyRoute(() => import("./src/forgotPassword.jsx"))} />
+      <Route path="/resetpassword" lazy={lazyRoute(() => import("./src/resetPassword.jsx"))} />
     </>
   )
 );
