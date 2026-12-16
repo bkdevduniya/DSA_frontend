@@ -45,8 +45,7 @@ export default function Signup() {
         }, 1500);
       }
     } catch (err) {
-      console.error('Signup error:', err);
-      setMessage('Something went wrong. Please try again.');
+      setMessage(err.response?.data?.msg || 'Something went wrong. Please try again.');
       setMessageType('error');
     } finally {
       setIsSubmitting(false);

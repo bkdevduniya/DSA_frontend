@@ -55,7 +55,7 @@ export default function Credentials() {
     }
 
     try {
-      const response = await axios.put('/credentials/updateEmail', { newEmail }, {
+      await axios.put('/credentials/updateEmail', { newEmail }, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         }
@@ -66,7 +66,7 @@ export default function Credentials() {
       window.location.reload();
     } catch (error) {
       setMessage({ 
-        text: error.response?.data?.message || 'Failed to update email', 
+        text: error.response?.data?.msg || error.response?.data?.message || 'Failed to update email',
         type: 'error' 
       });
       console.error('Error updating email:', error);
