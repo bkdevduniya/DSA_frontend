@@ -71,10 +71,10 @@ const App = () => {
             <a href="/privacy">Privacy Policy</a>
           </div>
           
-          <div className="footer-section">
+          {/* <div className="footer-section">
             <h3>Contact Info</h3>
             <p><i className="fas fa-map-marker-alt"></i> IIT ROORKEE, jawahar bhawan</p>
-          </div>
+          </div> */}
         </div>
         
         <div className="footer-bottom">
