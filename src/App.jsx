@@ -57,7 +57,7 @@ const App = () => {
               <a href="mailto:codeprep.com@gmail.com">
                 <i className="fas fa-envelope"></i> Email
               </a>
-              <a href="https://www.linkedin.com/feed/?trk=sem-ga_campid.14650114788_asid.150089839322_crid.656569072777_kw.www%20linkedin_d.c_tid.kwd-2246447582_n.g_mt.e_geo.9301027" 
+              <a href="https://www.linkedin.com/in/bhoodev-meena-b56b04453" 
                  target="_blank" rel="noopener noreferrer">
                 <i className="fab fa-linkedin"></i> LinkedIn
               </a>
