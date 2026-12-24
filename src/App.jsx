@@ -7,7 +7,7 @@ import "./App.css";
 
 const App = () => {
   const [authChecked, setAuthChecked] = useState(false);
-  const [userData, setUserData] = useState(null);
+  const [userData, setUserData] = useState();
 
   useEffect(() => {
     let isMounted = true;
@@ -48,33 +48,38 @@ const App = () => {
       
       <footer className="app-footer">
         <div className="footer-content">
-          <div className="footer-section">
-            <h3>Contact Us</h3>
+          <section className="footer-section" aria-labelledby="footer-contact-heading">
+            <h3 id="footer-contact-heading">Contact Us</h3>
             <div className="social-links">
               <a href="https://github.com/bkdevduniya" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-github"></i> GitHub
+                <i className="fab fa-github" aria-hidden="true"></i> GitHub
               </a>
               <a href="mailto:codeprep.com@gmail.com">
-                <i className="fas fa-envelope"></i> Email
+                <i className="fas fa-envelope" aria-hidden="true"></i> Email
               </a>
-              <a href="https://www.linkedin.com/in/bhoodev-meena-b56b04453" 
+              <a href="https://www.linkedin.com/feed/?trk=sem-ga_campid.14650114788_asid.150089839322_crid.656569072777_kw.www%20linkedin_d.c_tid.kwd-2246447582_n.g_mt.e_geo.9301027" 
                  target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-linkedin"></i> LinkedIn
+                <i className="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
               </a>
             </div>
-          </div>
+          </section>
           
-          <div className="footer-section">
-            <h3>Quick Links</h3>
-            <a href="/about">About Us</a>
-            <a href="/services">Services</a>
-            <a href="/privacy">Privacy Policy</a>
-          </div>
+          <nav className="footer-section" aria-labelledby="footer-quick-links-heading">
+            <h3 id="footer-quick-links-heading">Quick Links</h3>
+            <div className="quick-links">
+              <a href="/about">About Us</a>
+              <a href="/services">Services</a>
+              <a href="/privacy">Privacy Policy</a>
+            </div>
+          </nav>
           
-          {/* <div className="footer-section">
-            <h3>Contact Info</h3>
-            <p><i className="fas fa-map-marker-alt"></i> IIT ROORKEE, jawahar bhawan</p>
-          </div> */}
+          <section className="footer-section" aria-labelledby="footer-location-heading">
+            <h3 id="footer-location-heading">Contact Info</h3>
+            <p className="footer-location">
+              <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span>IIT ROORKEE, jawahar bhawan</span>
+            </p>
+          </section>
         </div>
         
         <div className="footer-bottom">
