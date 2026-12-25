@@ -35,6 +35,7 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/login" lazy={lazyRoute(() => import("./src/login.jsx"))} />
       <Route path="/signup" lazy={lazyRoute(() => import("./src/signup.jsx"))} />
+      <Route path="/verify-email" lazy={lazyRoute(() => import("./src/verifyEmail.jsx"))} />
       <Route path="/admin" lazy={lazyRoute(() => import("./src/admin.jsx"))} />
       <Route path="/forgotpassword" lazy={lazyRoute(() => import("./src/forgotPassword.jsx"))} />
       <Route path="/resetpassword" lazy={lazyRoute(() => import("./src/resetPassword.jsx"))} />

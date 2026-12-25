@@ -155,6 +155,28 @@
     color: #718096;
     font-size: 14px;
   }
+
+  .signup-resend-btn {
+    display: block;
+    margin: 14px auto 0;
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: #667eea;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .signup-resend-btn:hover {
+    color: #5a6fd1;
+    text-decoration: underline;
+  }
+
+  .signup-resend-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
   
   .signup-login-link {
     color: #667eea;

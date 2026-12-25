@@ -45,7 +45,13 @@ export default function Login() {
       }
     } catch (err) {
       console.error('Login error:', err);
-      setMessage('Something went wrong. Please try again.');
+      setMessage(
+        err.response?.data?.code === 'EMAIL_NOT_VERIFIED'
+          ? err.response.data.msg
+          : err.response?.status === 404
+            ? 'Invalid email or password'
+            : 'Something went wrong. Please try again.'
+      );
       setMessageType('error');
     } finally {
       setIsSubmitting(false);

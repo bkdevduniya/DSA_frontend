@@ -14,12 +14,15 @@ export default function Signup() {
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState(''); // 'success' or 'error'
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showResend, setShowResend] = useState(false);
+  const [isResending, setIsResending] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+    if (e.target.name === 'email') setShowResend(false);
   };
 
   const handleSubmit = async (e) => {
@@ -34,21 +37,37 @@ export default function Signup() {
       });
 
       const result = res.data;
-      if (result.msg === 'user already exist with this email') {
+      if (result.code === 'EMAIL_VERIFICATION_SENT') {
         setMessage(result.msg);
-        setMessageType('error');
-      } else if (result.msg === 'user created') {
-        setMessage('Account created successfully! Redirecting...');
         setMessageType('success');
-        setTimeout(() => {
-          window.location.href = '/';
-        }, 1500);
       }
     } catch (err) {
-      setMessage(err.response?.data?.msg || 'Something went wrong. Please try again.');
+      const errorData = err.response?.data;
+      setMessage(errorData?.msg || 'Something went wrong. Please try again.');
       setMessageType('error');
+      if (['EMAIL_ALREADY_EXISTS', 'VERIFICATION_EMAIL_FAILED'].includes(errorData?.code)) {
+        setShowResend(true);
+      }
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (isResending) return;
+
+    setIsResending(true);
+    try {
+      const response = await axios.post('auth/resend-verification', {
+        email: formData.email
+      });
+      setMessage(response.data.msg);
+      setMessageType('success');
+    } catch (err) {
+      setMessage(err.response?.data?.msg || 'Unable to resend the verification email. Please try again.');
+      setMessageType('error');
+    } finally {
+      setIsResending(false);
     }
   };
 
@@ -115,6 +134,17 @@ export default function Signup() {
             {isSubmitting ? 'Creating account...' : 'Sign Up'}
           </button>
         </form>
+
+        {showResend && (
+          <button
+            type="button"
+            className="signup-resend-btn"
+            onClick={handleResendVerification}
+            disabled={isResending || !formData.email}
+          >
+            {isResending ? 'Sending...' : 'Resend verification email'}
+          </button>
+        )}
 
         <div className="signup-footer">
           Already have an account? <Link to="/login" className="signup-login-link">Log in</Link>
