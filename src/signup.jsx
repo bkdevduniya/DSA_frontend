@@ -33,6 +33,7 @@ export default function Signup() {
     setShowResend(false);
     try {
       const res = await axios.post('auth/signup', formData, {
+        timeout: 30000,
         withCredentials: true,
         headers: { 'Content-Type': 'application/json' }
       });
@@ -44,7 +45,13 @@ export default function Signup() {
       }
     } catch (err) {
       const errorData = err.response?.data;
-      setMessage(errorData?.msg || 'Something went wrong. Please try again.');
+      const timedOut = ['ECONNABORTED', 'ETIMEDOUT'].includes(err.code);
+      setMessage(
+        errorData?.msg ||
+        (timedOut
+          ? 'The signup request timed out while contacting the email service. Please try again shortly.'
+          : 'Something went wrong. Please try again.')
+      );
       setMessageType('error');
       if (errorData?.code === 'EMAIL_ALREADY_EXISTS') {
         setShowResend(true);
