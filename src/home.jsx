@@ -8,8 +8,6 @@ const Home = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [difficultyRange, setDifficultyRange] = useState([800, 2000]);
   const [showAllCategories, setShowAllCategories] = useState(false);
-  const [showRecommendationInfo, setShowRecommendationInfo] = useState(false);
-  const [allowRecommendationInfo, setAllowRecommendationInfo] = useState(true);
 
   const problemCategories = [
     { name: "array", tag: "array" },
@@ -124,25 +122,8 @@ const Home = () => {
       </section>
 
       {/* Recommended Problems */}
-      <section 
-        className="home-cp-recommended"
-        onMouseEnter={() =>{
-          setShowRecommendationInfo(true);
-          setTimeout(() => {
-            setShowRecommendationInfo(false);
-            setAllowRecommendationInfo(false);
-          },3000);
-        }
-        }
-        onMouseLeave={() => setShowRecommendationInfo(false)}
-      >
+      <section className="home-cp-recommended">
         <h2 className="home-cp-section-title">Recommended For You</h2>
-       {allowRecommendationInfo&&<p className="home-cp-recommended-info" style={{display: showRecommendationInfo ? 'block' : 'none', opacity: showRecommendationInfo ? 1 : 0, transition: 'opacity 0.3s ease-in-out', color: 'var( #3a0ca3)', fontSize: '0.9rem'
-          , marginBottom: 'var(--space-md)', textAlign: 'center', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto',border: '1px solid var(--cp-gray)', borderRadius: 'var(--radius-md)', padding: 'var(--space-sm)'
-        }}> Based on your current progress, we recommend these problems.<br></br>
-            follow these problems for more organised learning
-        </p>
-        }
         <Recommended />
       </section>
 

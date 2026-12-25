@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {NavLink} from 'react-router-dom'
 import axios from "./api/axios.js";
 import Questioncard from "./questioncard";
@@ -54,48 +54,44 @@ const Recommendation = () => {
   const [recomendedTag, setRecomendedTag] = useState();
   const [isAuthorised, setISAuthorized] = useState(true);
 
+  const fetchRecommendations = useCallback(async () => {
+    const isHomePage = window.location.pathname === '/';
+    const endpoint = isHomePage ? '/recommend' : '/recommend/multiple';
+
+    try {
+      const response = await axios.get(endpoint, {
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const nextProblems = Array.isArray(response.data.questions) ? response.data.questions : [];
+      setRecomended(nextProblems);
+      setRecomendedTag(isHomePage ? undefined : nextProblems[0]?.tags);
+      return nextProblems;
+    } catch (error) {
+      if (!isHomePage && error.response?.status === 404) {
+        setRecomended([]);
+        setRecomendedTag(undefined);
+        return [];
+      }
+      throw error;
+    }
+  }, []);
+
   useEffect(() => {
-    const fetchRecomendedSingle = async () => {
+    const loadRecommendations = async () => {
       try {
-        const response = await axios.get(`/recommend`, {
-          headers: { 'Content-Type': 'application/json' }
-        });
-        setRecomended(response.data.questions);
-        setIsLoding(false);
+        await fetchRecommendations();
         setISAuthorized(true);
       } catch (error) {
         setISAuthorized(false);
         console.error('Error fetching recommended problems:', error);
+      } finally {
         setIsLoding(false);
       }
     };
 
-    const fetchRecommendedMultiple = async () => {
-      try {
-        const response = await axios.get('/recommend/multiple', {
-          headers: { 'Content-Type': 'application/json' }
-        });
-        setRecomended(response.data.questions);
-        if (response.data.questions?.length > 0)
-        setRecomendedTag(response.data.questions[0].tags);
-        
-        setISAuthorized(true);
-        setIsLoding(false);
-
-      } catch (err) {
-        setISAuthorized(false);
-        console.log("error", err);
-        setIsLoding(false);
-      }
-    };
-
-    if (window.location.pathname === '/')
-      fetchRecomendedSingle();
-    else
-      fetchRecommendedMultiple();
-
+    loadRecommendations();
     window.scrollTo(0, 0);
-  }, []);
+  }, [fetchRecommendations]);
 
   const handleLoadMore = () => {
     // Implement your load more functionality here
@@ -131,7 +127,11 @@ const Recommendation = () => {
             <>
               <div className="recommendation-grid">
                 {problems.map((qn, index) => (
-                  <Questioncard key={`${qn.id}-${index}`} problem={qn} />
+                  <Questioncard
+                    key={`${qn.id}-${index}`}
+                    problem={qn}
+                    onActionComplete={fetchRecommendations}
+                  />
                 ))}
               </div>
               {

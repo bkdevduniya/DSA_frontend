@@ -2,7 +2,7 @@ import "./questioncard.css";
 import axios from "./api/axios.js";
 import { useState } from "react";
 
-const QuestionCard = ({ problem }) => {
+const QuestionCard = ({ problem, onActionComplete }) => {
   const [actionTaken, setActionTaken] = useState(null);
   const [loadingAction, setLoadingAction] = useState(null);
   const [actionError, setActionError] = useState('');
@@ -12,6 +12,7 @@ const QuestionCard = ({ problem }) => {
 
     setLoadingAction(action);
     setActionError('');
+    let actionSaved = false;
     try {
       if (action === 'solved') {
         await axios.patch('api/solved', problem, { method: 'PATCH' });
@@ -20,10 +21,19 @@ const QuestionCard = ({ problem }) => {
         await axios.patch('api/skip', problem, { method: 'PATCH' });
         setActionTaken('skipped');
       }
-      window.location.reload();
+      actionSaved = true;
+      if (onActionComplete) {
+        await onActionComplete(problem, action);
+      } else {
+        window.location.reload();
+      }
     } catch (err) {
       console.error('Unable to update problem status:', err);
-      setActionError(err.response?.data?.msg || 'Unable to update this problem. Please try again.');
+      setActionError(
+        actionSaved
+          ? 'Your update was saved, but recommendations could not be refreshed. Try again.'
+          : err.response?.data?.msg || 'Unable to update this problem. Please try again.'
+      );
     } finally {
       setLoadingAction(null);
     }
