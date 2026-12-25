@@ -39,9 +39,10 @@ export default function Signup() {
       });
 
       const result = res.data;
-      if (result.code === 'EMAIL_VERIFICATION_SENT') {
+      if (['EMAIL_VERIFICATION_SENT', 'EMAIL_VERIFICATION_PENDING'].includes(result.code)) {
         setMessage(result.msg);
-        setMessageType('success');
+        setMessageType(result.code === 'EMAIL_VERIFICATION_SENT' ? 'success' : 'error');
+        setShowResend(true);
       }
     } catch (err) {
       const errorData = err.response?.data;
