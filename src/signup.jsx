@@ -30,6 +30,7 @@ export default function Signup() {
     if (isSubmitting) return;
 
     setIsSubmitting(true);
+    setShowResend(false);
     try {
       const res = await axios.post('auth/signup', formData, {
         withCredentials: true,
@@ -45,7 +46,7 @@ export default function Signup() {
       const errorData = err.response?.data;
       setMessage(errorData?.msg || 'Something went wrong. Please try again.');
       setMessageType('error');
-      if (['EMAIL_ALREADY_EXISTS', 'VERIFICATION_EMAIL_FAILED'].includes(errorData?.code)) {
+      if (errorData?.code === 'EMAIL_ALREADY_EXISTS') {
         setShowResend(true);
       }
     } finally {
@@ -110,7 +111,7 @@ export default function Signup() {
               id="signup-email"
               name="email"
               type="email"
-              placeholder="Enter your email"
+              placeholder="Enter an email address you can access"
               required
               value={formData.email}
               onChange={handleChange}
