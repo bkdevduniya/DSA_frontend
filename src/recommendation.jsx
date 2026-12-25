@@ -128,7 +128,7 @@ const Recommendation = () => {
               <div className="recommendation-grid">
                 {problems.map((qn, index) => (
                   <Questioncard
-                    key={`${qn.id}-${index}`}
+                    key={qn._id || qn.id || qn.problemUrl || `${qn.title}-${index}`}
                     problem={qn}
                     onActionComplete={fetchRecommendations}
                   />
